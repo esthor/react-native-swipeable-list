@@ -11,3 +11,6 @@ tmp
 # Examples
 examples
 images
+
+# CodeRabbit review configuration
+.coderabbit.config.ts
