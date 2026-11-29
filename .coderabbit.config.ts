@@ -1,10 +1,11 @@
 // CodeRabbit review configuration (V3, TypeScript).
 //
-// This file carries over, 1:1, the settings this repository used before it had
-// a configuration file. Every value CodeRabbit attributed to the repository's
-// web settings is pinned here; values it attributed to defaults are left to the
-// V3 defaults, which match them. `inheritance: false` freezes these values so
-// later changes to the web settings don't silently change reviews.
+// This file carries over the settings this repository used before it had a
+// configuration file, with one change: automatic approvals (below). Every value
+// CodeRabbit attributed to the repository's web settings is pinned here; values
+// it attributed to defaults are left to the V3 defaults, which match them.
+// `inheritance: false` freezes these values so later changes to the web
+// settings don't silently change reviews.
 //
 // Reference: https://docs.coderabbit.ai/reference/configuration-v3
 import {defineConfig} from '@coderabbitai/config';
@@ -16,8 +17,10 @@ export default defineConfig({
   reviews: {
     behavior: {
       profile: 'chill',
+      // The one deliberate change: approvals were off. Merges here go through
+      // CodeRabbit's approval, which needs automatic approvals on.
       auto_approvals: {
-        enabled: false,
+        enabled: true,
       },
       code_guidelines: {
         enabled: true,
