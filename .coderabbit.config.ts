@@ -1,9 +1,10 @@
 // CodeRabbit review configuration (V3, TypeScript).
 //
 // This file carries over the settings this repository used before it had a
-// configuration file, with one change: automatic approvals (below). Every value
-// CodeRabbit attributed to the repository's web settings is pinned here; values
-// it attributed to defaults are left to the V3 defaults, which match them.
+// configuration file, with one change: automatic approvals (below), which the
+// web settings carry too. Every value CodeRabbit attributed to the repository's
+// web settings is pinned here; values it attributed to defaults are left to the
+// V3 defaults, which match them.
 // `inheritance: false` freezes these values so later changes to the web
 // settings don't silently change reviews.
 //
@@ -18,9 +19,12 @@ export default defineConfig({
     behavior: {
       profile: 'chill',
       // The one deliberate change: approvals were off. Merges here go through
-      // CodeRabbit's approval, which needs automatic approvals on.
+      // CodeRabbit's approval, which needs automatic approvals on. Authors can't
+      // approve their own pull requests with the approve command. Keep these
+      // values the same as the repository's web settings.
       auto_approvals: {
         enabled: true,
+        allow_author_approval: false,
       },
       code_guidelines: {
         enabled: true,
