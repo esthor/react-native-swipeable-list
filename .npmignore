@@ -11,3 +11,7 @@ tmp
 # Examples
 examples
 images
+
+# Development
+babel.config.js
+test
