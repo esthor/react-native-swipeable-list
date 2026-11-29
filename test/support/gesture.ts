@@ -99,8 +99,10 @@ export class Finger {
     const finger = new Finger(responderOf(element), x, y);
     await act(async () => {
       const event = finger.#event();
-      handler(finger.#view, 'onStartShouldSetResponderCapture')?.(event);
-      if (handler(finger.#view, 'onStartShouldSetResponder')?.(event) === true) {
+      const claims =
+        handler(finger.#view, 'onStartShouldSetResponderCapture')?.(event) === true ||
+        handler(finger.#view, 'onStartShouldSetResponder')?.(event) === true;
+      if (claims) {
         finger.#grant(event);
       }
     });
