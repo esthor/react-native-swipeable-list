@@ -14,3 +14,4 @@ images
 
 # CodeRabbit review configuration
 .coderabbit.config.ts
+.coderabbit
