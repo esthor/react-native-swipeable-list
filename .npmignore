@@ -18,3 +18,4 @@ test
 
 # CodeRabbit review configuration
 .coderabbit.config.ts
+.coderabbit
