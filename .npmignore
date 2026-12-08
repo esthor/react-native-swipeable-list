@@ -15,3 +15,6 @@ images
 # Development
 babel.config.js
 test
+
+# CodeRabbit review configuration
+.coderabbit.config.ts
