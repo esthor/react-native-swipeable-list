@@ -13,7 +13,7 @@ react-native-swipeable-list is a zero-dependency swipeable `FlatList` for React 
 
 ## Source and built files
 
-The TypeScript source is in `src/`. `npm run build` compiles it into the files the package ships, such as `Swipeable/SwipeableRow.js`, and the built files stay committed. `npm test` builds first, and the Test workflow fails when a committed built file differs from what `src/` compiles to, so commit a source change and its built file together.
+The TypeScript source is in `src/`. `npm run build` compiles it into the files the package ships, such as `Swipeable/SwipeableRow.js`, and the built files stay committed. `npm test` builds first, and the Test workflow fails when a built file differs from what `src/` compiles to or isn't committed, so commit a source change and its built file together.
 
 ## Checks
 

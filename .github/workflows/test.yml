@@ -27,5 +27,12 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      - name: Built files match src/
-        run: git diff --exit-code
+      - name: Built files are committed and match src/
+        run: |
+          git diff --exit-code
+          untracked=$(git ls-files --others --exclude-standard)
+          if [ -n "$untracked" ]; then
+            echo "Written by the build or tests but not committed:"
+            echo "$untracked"
+            exit 1
+          fi
