@@ -20,3 +20,7 @@ test
 # CodeRabbit review configuration
 .coderabbit.config.ts
 .coderabbit
+
+# Agent instructions
+AGENTS.md
+CLAUDE.md
