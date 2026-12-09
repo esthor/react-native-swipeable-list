@@ -11,6 +11,10 @@ react-native-swipeable-list is a zero-dependency swipeable `FlatList` for React 
 - `index.d.ts` types the same interface, and `test/types/` checks those types. They describe today's behavior, so they change only when it does.
 - The package stays zero-dependency: no runtime dependencies, and no peer dependencies beyond `react` and `react-native`.
 
+## Source and built files
+
+The TypeScript source is in `src/`. `npm run build` compiles it into the files the package ships, such as `Swipeable/SwipeableRow.js`, and the built files stay committed. `npm test` builds first, and the Test workflow fails when a built file differs from what `src/` compiles to or isn't committed, so commit a source change and its built file together.
+
 ## Checks
 
 The Test workflow runs these on every pull request. Run them before proposing a change:
