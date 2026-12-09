@@ -27,3 +27,5 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - name: Built files match src/
+        run: git diff --exit-code

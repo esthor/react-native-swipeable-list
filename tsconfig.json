@@ -7,5 +7,5 @@
     "noUncheckedSideEffectImports": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["index.d.ts", "test/types"]
+  "include": ["index.d.ts", "src", "test/types"]
 }
