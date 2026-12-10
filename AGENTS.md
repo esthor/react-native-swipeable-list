@@ -1,6 +1,6 @@
 # Agent instructions
 
-react-native-swipeable-list is a zero-dependency swipeable `FlatList` for React Native, published on npm as 0.1.2. It is being rewritten for current React Native, and code written against 0.1.2 must keep working unchanged.
+react-native-swipeable-list is a zero-dependency swipeable `FlatList` for React Native. 0.2.0 is its rewrite in TypeScript for current React Native. 0.1.2 is the last release before it, and code written against 0.1.2 must keep working unchanged.
 
 ## The interface contract
 

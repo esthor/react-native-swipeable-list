@@ -1,6 +1,6 @@
 {
   "name": "react-native-swipeable-list",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "A zero-dependency Swipeable FlatList for React-Native with Quick Actions, Gestures, and Animations.",
   "main": "index.js",
   "types": "index.d.ts",
