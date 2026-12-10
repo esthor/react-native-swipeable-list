@@ -15,19 +15,33 @@ A zero-dependency, Swipeable FlatList for React-Native with Quick Actions, Gestu
 
 2. Import the component into your component: `import SwipeableFlatList from 'react-native-swipeable-list';`
 
-3. Pass it a data array. It inherits [FlatListProps from the standard `FlatList` component from react-native](https://facebook.github.io/react-native/docs/flatlist).
+3. Pass it a data array, a `renderItem` and a `keyExtractor`, which it requires. It takes the [props of React Native's `FlatList`](https://reactnative.dev/docs/flatlist).
 
 It can be passed additional props:
 
-- `shouldBounceOnMount` (default = `true`) - To alert the user that swiping is possible, the first row can bounce on component mount. Type `boolean`
+- `renderQuickActions` - Callback method to render the view that will be unveiled on swipe. It gets the same `item` and `index` as `renderItem`, which will be very useful for performing actions on your items. A row whose quick actions are falsy can't be swiped. Type `(info) => ReactNode`
 
-- `maxSwipeDistance` - Maximum distance to open to after a swipe. Type `number || (Object => number)`
+- `maxSwipeDistance` - Maximum distance to open to after a swipe, in pixels. Pass a function of the row for quick actions of varying width. Type `number | (info => number)`
 
-- `renderQuickActions` - Callback method to render the view that will be unveiled on swipe. Type `renderItemType` (which provides `index` and  `item`, which will be very useful for performing actions on your items)
+- `bounceFirstRowOnMount` (default = `true`) - To alert the user that swiping is possible, the first swipeable row bounces after the list mounts. Type `boolean`. Earlier versions of this README called it `shouldBounceOnMount`, which a list ignores.
+
+At most one row is open at a time, and scrolling the list closes it. A ref to the list holds the `SwipeableFlatList`; its `_flatListRef` is the `FlatList` it renders.
+
+### SwipeableRow
+
+`import { SwipeableRow } from 'react-native-swipeable-list';` is a single swipeable row, for use outside a list. It takes `slideoutView` (the quick actions), `maxSwipeDistance`, `swipeThreshold` (default = `30`), `isOpen`, `preventSwipeRight`, `shouldBounceOnMount`, `onOpen`, `onClose`, `onSwipeStart` and `onSwipeEnd`. Calling `close()` on its ref closes the row.
+
+### TypeScript
+
+The package ships its own types. `SwipeableFlatList` is generic over the item type, so `renderItem`, `renderQuickActions`, `maxSwipeDistance` and `keyExtractor` are typed from `data`. `SwipeableFlatListProps` and `SwipeableRowProps` are exported too.
 
 ## Example
 
-Check out the example in the `/examples` folder. Clone this repo, then `cd examples && yarn install && yarn start` and then either  `react-native run-ios` or `react-native run-android` to get the app up and running locally. Play with the code and see what you can do! 😎
+Check out the example in the `/examples` folder. Clone this repo, then `cd examples/SwipeableListExampleApp && yarn install && yarn start`, and then either `yarn ios` or `yarn android` to get the app up and running locally. Play with the code and see what you can do! 😎
+
+## Development
+
+The source is TypeScript in `src/`, checked under the strictest compiler settings. `npm run build` compiles it into the JavaScript the package ships, and the built files stay committed. Run `npm run typecheck` and `npm test` before opening a pull request; [AGENTS.md](AGENTS.md) has the rest.
 
 ## History & Shoutouts
 
